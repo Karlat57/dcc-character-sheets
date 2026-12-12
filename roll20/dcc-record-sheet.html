@@ -48,32 +48,32 @@
         <div class="sheet-arow">
           <button type="roll" class="sheet-rb sheet-abtn" name="roll_strength_check" value="&amp;{template:default} {{name=@{character_name} - Strength check}} {{Check=[[1d20+@{strength_mod}]]}}">Strength</button>
           <input type="number" class="sheet-score" name="attr_strength" value="10" min="0">
-          <div class="sheet-modwrap"><span class="sheet-modlbl">Modifier</span><input type="number" class="sheet-mod" name="attr_strength_mod" value="0" readonly tabindex="-1"></div>
+          <div class="sheet-modwrap"><span class="sheet-modlbl">Modifier</span><input type="number" class="sheet-mod" name="attr_strength_mod" value="0" readonly></div>
         </div>
         <div class="sheet-arow">
           <button type="roll" class="sheet-rb sheet-abtn" name="roll_agility_check" value="&amp;{template:default} {{name=@{character_name} - Agility check}} {{Check=[[1d20+@{agility_mod}]]}}">Agility</button>
           <input type="number" class="sheet-score" name="attr_agility" value="10" min="0">
-          <div class="sheet-modwrap"><span class="sheet-modlbl">Modifier</span><input type="number" class="sheet-mod" name="attr_agility_mod" value="0" readonly tabindex="-1"></div>
+          <div class="sheet-modwrap"><span class="sheet-modlbl">Modifier</span><input type="number" class="sheet-mod" name="attr_agility_mod" value="0" readonly></div>
         </div>
         <div class="sheet-arow">
           <button type="roll" class="sheet-rb sheet-abtn" name="roll_stamina_check" value="&amp;{template:default} {{name=@{character_name} - Stamina check}} {{Check=[[1d20+@{stamina_mod}]]}}">Stamina</button>
           <input type="number" class="sheet-score" name="attr_stamina" value="10" min="0">
-          <div class="sheet-modwrap"><span class="sheet-modlbl">Modifier</span><input type="number" class="sheet-mod" name="attr_stamina_mod" value="0" readonly tabindex="-1"></div>
+          <div class="sheet-modwrap"><span class="sheet-modlbl">Modifier</span><input type="number" class="sheet-mod" name="attr_stamina_mod" value="0" readonly></div>
         </div>
         <div class="sheet-arow">
           <button type="roll" class="sheet-rb sheet-abtn" name="roll_personality_check" value="&amp;{template:default} {{name=@{character_name} - Personality check}} {{Check=[[1d20+@{personality_mod}]]}}">Personality</button>
           <input type="number" class="sheet-score" name="attr_personality" value="10" min="0">
-          <div class="sheet-modwrap"><span class="sheet-modlbl">Modifier</span><input type="number" class="sheet-mod" name="attr_personality_mod" value="0" readonly tabindex="-1"></div>
+          <div class="sheet-modwrap"><span class="sheet-modlbl">Modifier</span><input type="number" class="sheet-mod" name="attr_personality_mod" value="0" readonly></div>
         </div>
         <div class="sheet-arow">
           <button type="roll" class="sheet-rb sheet-abtn" name="roll_luck_check" value="&amp;{template:default} {{name=@{character_name} - Luck check}} {{Check=[[1d20+@{luck_mod}]]}}">Luck</button>
           <input type="number" class="sheet-score" name="attr_luck" value="10" min="0">
-          <div class="sheet-modwrap"><span class="sheet-modlbl">Modifier</span><input type="number" class="sheet-mod" name="attr_luck_mod" value="0" readonly tabindex="-1"></div>
+          <div class="sheet-modwrap"><span class="sheet-modlbl">Modifier</span><input type="number" class="sheet-mod" name="attr_luck_mod" value="0" readonly></div>
         </div>
         <div class="sheet-arow">
           <button type="roll" class="sheet-rb sheet-abtn" name="roll_intelligence_check" value="&amp;{template:default} {{name=@{character_name} - Intelligence check}} {{Check=[[1d20+@{intelligence_mod}]]}}">Intelligence</button>
           <input type="number" class="sheet-score" name="attr_intelligence" value="10" min="0">
-          <div class="sheet-modwrap"><span class="sheet-modlbl">Modifier</span><input type="number" class="sheet-mod" name="attr_intelligence_mod" value="0" readonly tabindex="-1"></div>
+          <div class="sheet-modwrap"><span class="sheet-modlbl">Modifier</span><input type="number" class="sheet-mod" name="attr_intelligence_mod" value="0" readonly></div>
         </div>
         </div>
 
@@ -176,16 +176,14 @@
   // DCC ability modifier table: 3 = -3, 4-5 = -2, 6-8 = -1, 9-12 = 0, 13-15 = +1, 16-17 = +2, 18 = +3
   var ABILITIES = ["strength", "agility", "stamina", "personality", "luck", "intelligence"];
 
+  // Index = score. 0-3: -3, 4-5: -2, 6-8: -1, 9-12: 0, 13-15: +1, 16-17: +2, 18+: +3
+  var MOD_TABLE = [-3, -3, -3, -3, -2, -2, -1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 2, 2, 3];
+
   function dccMod(score) {
     var s = parseInt(score, 10);
     if (isNaN(s)) { return 0; }
-    if (s <= 3) { return -3; }
-    if (s <= 5) { return -2; }
-    if (s <= 8) { return -1; }
-    if (s <= 12) { return 0; }
-    if (s <= 15) { return 1; }
-    if (s <= 17) { return 2; }
-    return 3;
+    s = Math.max(0, Math.min(18, s));
+    return MOD_TABLE[s];
   }
 
   function num(v) {

@@ -1,15 +1,15 @@
+@import url('https://fonts.googleapis.com/css?family=Cinzel:400,700,900');
+@import url('https://fonts.googleapis.com/css?family=IM+Fell+English:400,400i');
 /* DCC RPG Character Record Sheet for Roll20 (Custom sheet).
    Paste into: Game Settings > Character Sheet Template > Custom > CSS Styling.
    Every class carries the sheet- prefix and every rule is scoped to .charsheet .sheet-dcc.
-   No images are used. Fonts are optional Google Fonts; if they fail to load, Georgia/serif is used. */
-@import url('https://fonts.googleapis.com/css?family=Cinzel:400,700,900&display=swap');
-@import url('https://fonts.googleapis.com/css?family=IM+Fell+English:400,400i&display=swap');
+   No images are used. The two @import lines above are optional fonts; if they fail to load, Georgia/serif is used. */
 
 .charsheet .sheet-dcc {
-  box-sizing: border-box; width: 100%; min-width: 640px; padding: 14px 16px 16px;
+  display: block; position: relative; box-sizing: border-box; width: 100%; max-width: 100%; margin: 0; padding: 14px 16px 16px;
   color: #141210; font-family: 'IM Fell English', Georgia, 'Times New Roman', serif; font-size: 14px; line-height: 1.25;
   background: radial-gradient(ellipse at 50% 40%, #f3e9cc 0%, #ead9ae 70%, #dcc796 100%);
-  border: 3px double #141210; outline: 1px solid #141210; outline-offset: 3px;
+  border: 4px double #141210;
   box-shadow: inset 0 0 40px rgba(90, 60, 20, 0.35);
 }
 .charsheet .sheet-dcc * { box-sizing: border-box; }
@@ -24,16 +24,14 @@
 
 /* ---- two columns (stack if the window is narrow) ---- */
 .charsheet .sheet-dcc .sheet-cols { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
-.charsheet .sheet-dcc .sheet-colL { flex: 1 1 400px; min-width: 0; }
-.charsheet .sheet-dcc .sheet-colR { flex: 1 1 400px; min-width: 0; }
+.charsheet .sheet-dcc .sheet-colL { flex: 1 1 360px; min-width: 0; }
+.charsheet .sheet-dcc .sheet-colR { flex: 1 1 360px; min-width: 0; }
 
 /* ---- generic inputs ---- */
-.charsheet .sheet-dcc input[type=text], .charsheet .sheet-dcc input[type=number], .charsheet .sheet-dcc textarea {
-  font-family: Georgia, 'Times New Roman', serif; font-size: 14px; color: #141210; background: transparent; border: 0; box-shadow: none; margin: 0; outline: 0;
-}
-.charsheet .sheet-dcc input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+.charsheet .sheet-dcc input[type=text], .charsheet .sheet-dcc input[type=number], .charsheet .sheet-dcc textarea {font-family: Georgia, 'Times New Roman', serif !important; font-size: 14px !important; color: #141210 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; margin: 0 !important; outline: 0 !important;}
+.charsheet .sheet-dcc input[type=number] {-moz-appearance: textfield; appearance: textfield;}
 .charsheet .sheet-dcc input[type=number]::-webkit-inner-spin-button, .charsheet .sheet-dcc input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-.charsheet .sheet-dcc input:focus, .charsheet .sheet-dcc textarea:focus { background: rgba(255, 255, 255, 0.35); }
+.charsheet .sheet-dcc input:focus, .charsheet .sheet-dcc textarea:focus {background: rgba(255, 255, 255, 0.35) !important;}
 
 /* ---- headings: black bars, white caps ---- */
 .charsheet .sheet-dcc .sheet-bar {
@@ -46,17 +44,17 @@
 .charsheet .sheet-dcc .sheet-bar-l { text-align: left; width: 38%; }
 
 /* ---- roll buttons ---- */
-.charsheet .sheet-dcc button.sheet-rb { cursor: pointer; font-family: 'Cinzel', Georgia, serif; font-weight: 700; }
+.charsheet .sheet-dcc button.sheet-rb {cursor: pointer !important; font-family: 'Cinzel', Georgia, serif !important; font-weight: 700 !important;}
 .charsheet .sheet-dcc button.sheet-bar:hover, .charsheet .sheet-dcc button.sheet-abtn:hover, .charsheet .sheet-dcc button.sheet-hpbtn:hover,
-.charsheet .sheet-dcc button.sheet-luckchk:hover { background: #7a1410; color: #fff; }
-.charsheet .sheet-dcc button.sheet-clbl:hover, .charsheet .sheet-dcc button.sheet-sbtn:hover { color: #7a1410; }
+.charsheet .sheet-dcc button.sheet-luckchk:hover {background: #7a1410 !important; color: #fff !important;}
+.charsheet .sheet-dcc button.sheet-clbl:hover, .charsheet .sheet-dcc button.sheet-sbtn:hover {color: #7a1410 !important;}
 
 /* ---- identity ---- */
 .charsheet .sheet-dcc .sheet-ident { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px 10px; margin-bottom: 12px; }
 .charsheet .sheet-dcc .sheet-s2 { grid-column: span 2; }
 .charsheet .sheet-dcc .sheet-s3 { grid-column: span 3; }
 .charsheet .sheet-dcc .sheet-fld { display: flex; flex-direction: column; min-width: 0; }
-.charsheet .sheet-dcc .sheet-fld input { width: 100%; height: 24px; padding: 0 2px; border-bottom: 1px solid #141210; }
+.charsheet .sheet-dcc .sheet-fld input {width: 100% !important; height: 24px !important; padding: 0 2px !important; border-bottom: 1px solid #141210 !important;}
 .charsheet .sheet-dcc .sheet-fld span { font-family: 'Cinzel', Georgia, serif; font-weight: 900; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
 
 /* ---- AC / HP / combat basics ---- */
@@ -66,58 +64,70 @@
   border: 3px solid #141210; border-top-width: 5px; background: #fbf6e6; padding: 2px 2px 4px; border-radius: 0 0 46px 46px;
 }
 .charsheet .sheet-dcc .sheet-hp { border-radius: 0 0 14px 14px; }
-.charsheet .sheet-dcc input.sheet-big { width: 100%; height: 44px; text-align: center; font-size: 32px; font-family: 'Cinzel', Georgia, serif; font-weight: 700; padding: 0; }
+.charsheet .sheet-dcc input.sheet-big {width: 100% !important; height: 44px !important; text-align: center !important; font-size: 32px !important; font-family: 'Cinzel', Georgia, serif !important; font-weight: 700 !important; padding: 0 !important;}
 .charsheet .sheet-dcc .sheet-cuplbl { font-family: 'Cinzel', Georgia, serif; font-weight: 900; font-size: 13px; text-transform: uppercase; line-height: 1.1; margin-top: 4px; }
 .charsheet .sheet-dcc .sheet-hpmax { font-size: 12px; font-weight: bold; white-space: nowrap; }
-.charsheet .sheet-dcc .sheet-hpmax input { width: 34px; height: 18px; text-align: center; border-bottom: 1px solid #141210; padding: 0; font-size: 13px; }
-.charsheet .sheet-dcc button.sheet-hpbtn { margin-top: 3px; background: transparent; border: 0; padding: 2px 4px; font-size: 13px; text-transform: uppercase; color: #141210; border-radius: 3px; height: auto; line-height: 1.1; }
+.charsheet .sheet-dcc .sheet-hpmax input {width: 34px !important; height: 18px !important; text-align: center !important; border-bottom: 1px solid #141210 !important; padding: 0 !important; font-size: 13px !important;}
+.charsheet .sheet-dcc button.sheet-hpbtn {margin-top: 3px !important; background: transparent !important; border: 0 !important; padding: 2px 4px !important; font-size: 13px !important; text-transform: uppercase !important; color: #141210 !important; border-radius: 3px !important; height: auto !important; line-height: 1.1 !important;}
 
 .charsheet .sheet-dcc .sheet-combat { flex: 1 1 auto; border: 3px solid #141210; background: rgba(255, 255, 255, 0.25); min-width: 0; }
 .charsheet .sheet-dcc .sheet-crow { display: flex; align-items: center; justify-content: space-between; padding: 1px 8px; }
 .charsheet .sheet-dcc .sheet-clbl { font-family: 'Cinzel', Georgia, serif; font-weight: 900; font-size: 13px; color: #141210; background: transparent; border: 0; padding: 0; margin: 0; text-align: left; height: auto; line-height: 1.3; }
-.charsheet .sheet-dcc .sheet-crow input { width: 62px; height: 20px; text-align: center; border-bottom: 1px solid #141210; padding: 0; }
+.charsheet .sheet-dcc .sheet-crow input {width: 62px !important; height: 20px !important; text-align: center !important; border-bottom: 1px solid #141210 !important; padding: 0 !important;}
 
 /* ---- abilities + side column ---- */
 .charsheet .sheet-dcc .sheet-abilblock { display: flex; gap: 8px; margin-bottom: 12px; align-items: flex-start; }
 .charsheet .sheet-dcc .sheet-abils { flex: 0 0 168px; }
 .charsheet .sheet-dcc .sheet-side { flex: 1 1 auto; min-width: 0; }
 .charsheet .sheet-dcc .sheet-arow { display: grid; grid-template-columns: 1fr 44px; grid-template-rows: auto auto; gap: 0 4px; margin-bottom: 8px; border: 2px solid #141210; background: rgba(255, 255, 255, 0.25); }
-.charsheet .sheet-dcc button.sheet-abtn { grid-column: 1 / 2; grid-row: 1 / 2; text-align: left; font-size: 13px; letter-spacing: 0.5px; background: #141210; color: #fbf6e6; border: 0; border-radius: 0; padding: 3px 6px; margin: 0; height: auto; text-transform: uppercase; line-height: 1.2; }
-.charsheet .sheet-dcc input.sheet-score { grid-column: 2 / 3; grid-row: 1 / 3; width: 44px; height: 100%; min-height: 42px; text-align: center; font-size: 24px; font-family: 'Cinzel', Georgia, serif; font-weight: 700; background: #fbf6e6; border-left: 2px solid #141210; padding: 0; }
+.charsheet .sheet-dcc button.sheet-abtn {grid-column: 1 / 2 !important; grid-row: 1 / 2 !important; text-align: left !important; font-size: 13px !important; letter-spacing: 0.5px !important; background: #141210 !important; color: #fbf6e6 !important; border: 0 !important; border-radius: 0 !important; padding: 3px 6px !important; margin: 0 !important; height: auto !important; text-transform: uppercase !important; line-height: 1.2 !important;}
+.charsheet .sheet-dcc input.sheet-score {grid-column: 2 / 3 !important; grid-row: 1 / 3 !important; width: 44px !important; height: 100% !important; min-height: 42px !important; text-align: center !important; font-size: 24px !important; font-family: 'Cinzel', Georgia, serif !important; font-weight: 700 !important; background: #fbf6e6 !important; border-left: 2px solid #141210 !important; padding: 0 !important;}
 .charsheet .sheet-dcc .sheet-modwrap { grid-column: 1 / 2; grid-row: 2 / 3; display: flex; align-items: center; gap: 4px; padding: 3px 6px; }
 .charsheet .sheet-dcc .sheet-modlbl { font-size: 10px; font-weight: bold; font-family: 'Cinzel', Georgia, serif; }
-.charsheet .sheet-dcc input.sheet-mod { width: 32px; height: 18px; text-align: center; border-bottom: 1px solid #141210; font-size: 14px; font-weight: bold; padding: 0; }
+.charsheet .sheet-dcc input.sheet-mod {width: 32px !important; height: 18px !important; text-align: center !important; border-bottom: 1px solid #141210 !important; font-size: 14px !important; font-weight: bold !important; padding: 0 !important;}
 
 .charsheet .sheet-dcc .sheet-atk { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
 .charsheet .sheet-dcc .sheet-atkcell { border: 2px solid #141210; background: #fbf6e6; min-width: 0; }
-.charsheet .sheet-dcc .sheet-atkcell input { width: 100%; height: 34px; text-align: center; font-size: 18px; font-family: 'Cinzel', Georgia, serif; font-weight: 700; padding: 0 2px; }
-.charsheet .sheet-dcc .sheet-atkcell button.sheet-bar { border-radius: 0; }
+.charsheet .sheet-dcc .sheet-atkcell input {width: 100% !important; height: 34px !important; text-align: center !important; font-size: 18px !important; font-family: 'Cinzel', Georgia, serif !important; font-weight: 700 !important; padding: 0 2px !important;}
+.charsheet .sheet-dcc .sheet-atkcell button.sheet-bar {border-radius: 0 !important;}
 
 .charsheet .sheet-dcc .sheet-saves { margin-bottom: 10px; }
 .charsheet .sheet-dcc .sheet-save { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-.charsheet .sheet-dcc input.sheet-circle { width: 52px; height: 52px; flex: 0 0 52px; border: 3px solid #141210; border-radius: 50%; background: #fbf6e6; text-align: center; font-size: 20px; font-weight: 700; font-family: 'Cinzel', Georgia, serif; padding: 0; }
-.charsheet .sheet-dcc button.sheet-sbtn { background: transparent; border: 0; padding: 0; margin: 0; color: #141210; font-weight: 900; font-size: 18px; text-transform: uppercase; text-align: left; line-height: 1; height: auto; letter-spacing: 1px; }
+.charsheet .sheet-dcc input.sheet-circle {width: 52px !important; height: 52px !important; flex: 0 0 52px !important; border: 3px solid #141210 !important; border-radius: 50% !important; background: #fbf6e6 !important; text-align: center !important; font-size: 20px !important; font-weight: 700 !important; font-family: 'Cinzel', Georgia, serif !important; padding: 0 !important;}
+.charsheet .sheet-dcc button.sheet-sbtn {background: transparent !important; border: 0 !important; padding: 0 !important; margin: 0 !important; color: #141210 !important; font-weight: 900 !important; font-size: 18px !important; text-transform: uppercase !important; text-align: left !important; line-height: 1 !important; height: auto !important; letter-spacing: 1px !important;}
 
 .charsheet .sheet-dcc .sheet-lucky { border: 2px solid #141210; background: #fbf6e6; }
-.charsheet .sheet-dcc .sheet-lucky input { width: 100%; height: 32px; text-align: center; font-size: 18px; font-family: 'Cinzel', Georgia, serif; font-weight: 700; padding: 0; }
-.charsheet .sheet-dcc button.sheet-luckchk { display: block; width: 100%; margin: 0; border: 0; border-top: 2px solid #141210; border-radius: 0; background: #e6d7ad; color: #141210; font-size: 11px; padding: 4px 3px; height: auto; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2; }
+.charsheet .sheet-dcc .sheet-lucky input {width: 100% !important; height: 32px !important; text-align: center !important; font-size: 18px !important; font-family: 'Cinzel', Georgia, serif !important; font-weight: 700 !important; padding: 0 !important;}
+.charsheet .sheet-dcc button.sheet-luckchk {display: block !important; width: 100% !important; margin: 0 !important; border: 0 !important; border-top: 2px solid #141210 !important; border-radius: 0 !important; background: #e6d7ad !important; color: #141210 !important; font-size: 11px !important; padding: 4px 3px !important; height: auto !important; text-transform: uppercase !important; letter-spacing: 0.5px !important; line-height: 1.2 !important;}
 
 /* ---- notes / languages ---- */
 .charsheet .sheet-dcc .sheet-notesbox { border: 3px solid #141210; background: #fbf6e6; margin-bottom: 10px; }
 .charsheet .sheet-dcc .sheet-title2 { text-align: center; font-family: 'Cinzel', Georgia, serif; font-weight: 900; font-size: 15px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 3px solid #141210; padding: 2px; }
-.charsheet .sheet-dcc textarea.sheet-notes { display: block; width: 100%; height: 150px; resize: vertical; padding: 4px 6px; }
+.charsheet .sheet-dcc textarea.sheet-notes {display: block !important; width: 100% !important; height: 150px !important; resize: vertical; padding: 4px 6px !important;}
 .charsheet .sheet-dcc .sheet-langbox { border: 3px solid #141210; background: #fbf6e6; }
-.charsheet .sheet-dcc textarea.sheet-lang { display: block; width: 100%; height: 50px; resize: vertical; padding: 4px 6px; }
+.charsheet .sheet-dcc textarea.sheet-lang {display: block !important; width: 100% !important; height: 50px !important; resize: vertical; padding: 4px 6px !important;}
 
 /* ---- right column panels (no ruled lines: one open wrapping box each) ---- */
 .charsheet .sheet-dcc .sheet-gear { display: flex; gap: 8px; margin-bottom: 8px; }
 .charsheet .sheet-dcc .sheet-gcol { flex: 1 1 50%; min-width: 0; }
 .charsheet .sheet-dcc .sheet-panel { border: 3px solid #141210; background: #fbf6e6; margin-bottom: 8px; }
 .charsheet .sheet-dcc .sheet-gcol .sheet-panel:last-child { margin-bottom: 0; }
-.charsheet .sheet-dcc textarea.sheet-ta { display: block; width: 100%; resize: vertical; padding: 4px 6px; background: transparent; }
-.charsheet .sheet-dcc textarea.sheet-ta-weapons { height: 130px; }
-.charsheet .sheet-dcc textarea.sheet-ta-equipment { height: 130px; }
-.charsheet .sheet-dcc textarea.sheet-ta-treasure { height: 110px; }
-.charsheet .sheet-dcc textarea.sheet-ta-armor { height: 110px; }
-.charsheet .sheet-dcc textarea.sheet-ta-special { height: 150px; }
-.charsheet .sheet-dcc textarea.sheet-ta-spells { height: 190px; }
+.charsheet .sheet-dcc textarea.sheet-ta {display: block !important; width: 100% !important; resize: vertical; padding: 4px 6px !important; background: transparent !important;}
+.charsheet .sheet-dcc textarea.sheet-ta-weapons {height: 130px !important;}
+.charsheet .sheet-dcc textarea.sheet-ta-equipment {height: 130px !important;}
+.charsheet .sheet-dcc textarea.sheet-ta-treasure {height: 110px !important;}
+.charsheet .sheet-dcc textarea.sheet-ta-armor {height: 110px !important;}
+.charsheet .sheet-dcc textarea.sheet-ta-special {height: 150px !important;}
+.charsheet .sheet-dcc textarea.sheet-ta-spells {height: 190px !important;}
+
+/* ---- Roll20 default-style overrides (inputs ~165px wide, roll buttons get a d20 icon) ---- */
+.charsheet .sheet-dcc input, .charsheet .sheet-dcc textarea, .charsheet .sheet-dcc button, .charsheet .sheet-dcc select {
+  box-sizing: border-box !important; float: none !important; max-width: 100% !important; min-width: 0 !important; margin: 0 !important; text-shadow: none !important; vertical-align: baseline !important; }
+.charsheet .sheet-dcc button[type=roll]::before, .charsheet .sheet-dcc button[type=roll]::after,
+.charsheet .sheet-dcc button[type=roll]:before, .charsheet .sheet-dcc button[type=roll]:after { content: none !important; display: none !important; }
+.charsheet .sheet-dcc button.sheet-rb { display: block !important; width: auto; text-shadow: none !important; box-shadow: none !important; background-image: none; }
+.charsheet .sheet-dcc button.sheet-bar { display: block !important; width: 100% !important; height: auto !important; margin: 0 !important; padding: 3px 6px !important; border: 0 !important; border-radius: 0 !important; background: #141210 !important; color: #fbf6e6 !important; text-align: center !important; text-transform: uppercase !important; font-family: 'Cinzel', Georgia, serif !important; font-weight: 900 !important; font-size: 10px !important; line-height: 1.2 !important; letter-spacing: 0 !important; }
+.charsheet .sheet-dcc button.sheet-bar:hover, .charsheet .sheet-dcc button.sheet-abtn:hover, .charsheet .sheet-dcc button.sheet-hpbtn:hover, .charsheet .sheet-dcc button.sheet-luckchk:hover { background: #7a1410 !important; color: #fff !important; }
+.charsheet .sheet-dcc button.sheet-clbl:hover, .charsheet .sheet-dcc button.sheet-sbtn:hover { background: transparent !important; color: #7a1410 !important; }
+.charsheet .sheet-dcc input:focus, .charsheet .sheet-dcc textarea:focus { box-shadow: none !important; outline: 0 !important; }
+.charsheet .sheet-dcc textarea { overflow: auto !important; }
