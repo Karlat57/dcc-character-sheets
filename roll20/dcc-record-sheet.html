@@ -1,0 +1,225 @@
+<!-- DCC RPG Character Record Sheet for Roll20 (Custom sheet). Paste into: Game Settings > Character Sheet Template > Custom > HTML Layout.
+     Matching CSS: dcc-record-sheet.css. No images are needed. Ability modifiers calculate automatically (sheet worker at the bottom). -->
+<div class="sheet-dcc">
+
+  <div class="sheet-title">
+    <span class="sheet-t1">Dungeon Crawl Classics</span>
+    <span class="sheet-t2">Character Record Sheet</span>
+  </div>
+
+  <div class="sheet-cols">
+
+    <!-- ================= LEFT: character, combat, abilities ================= -->
+    <div class="sheet-colL">
+
+      <div class="sheet-ident">
+        <div class="sheet-fld sheet-s3"><input type="text" name="attr_character_name"><span>Name</span></div>
+        <div class="sheet-fld sheet-s3"><input type="text" name="attr_title"><span>Title</span></div>
+        <div class="sheet-fld sheet-s2"><input type="text" name="attr_occupation"><span>Occupation</span></div>
+        <div class="sheet-fld sheet-s2"><input type="text" name="attr_class"><span>Class</span></div>
+        <div class="sheet-fld sheet-s2"><input type="text" name="attr_alignment"><span>Alignment</span></div>
+        <div class="sheet-fld sheet-s2"><input type="text" name="attr_speed" value="30'"><span>Speed</span></div>
+        <div class="sheet-fld sheet-s2"><input type="text" name="attr_level" value="0"><span>Level</span></div>
+        <div class="sheet-fld sheet-s2"><input type="text" name="attr_xp" value="0"><span>XP</span></div>
+      </div>
+
+      <div class="sheet-vitals">
+        <div class="sheet-cup sheet-ac">
+          <input type="number" class="sheet-big" name="attr_armor_class" value="10">
+          <div class="sheet-cuplbl">Armor<br>Class</div>
+        </div>
+        <div class="sheet-cup sheet-hp">
+          <input type="number" class="sheet-big" name="attr_hp" value="0">
+          <div class="sheet-hpmax">Max: <input type="number" name="attr_hp_max" value="0"></div>
+          <button type="roll" class="sheet-rb sheet-hpbtn" name="roll_hp" value="&amp;{template:default} {{name=@{character_name} - Hit Points}} {{HP=@{hp} / @{hp_max} }}">Hit Points</button>
+        </div>
+        <div class="sheet-combat">
+          <div class="sheet-bar sheet-bar-c">Combat Basics</div>
+          <div class="sheet-crow"><button type="roll" class="sheet-rb sheet-clbl" name="roll_initiative" value="&amp;{template:default} {{name=@{character_name} - Initiative}} {{Initiative=[[1d20+@{initiative} &amp;{tracker}]]}}">Initiative:</button><input type="number" name="attr_initiative" value="0"></div>
+          <div class="sheet-crow"><button type="roll" class="sheet-rb sheet-clbl" name="roll_action_dice" value="&amp;{template:default} {{name=@{character_name} - Action die}} {{Action die=[[@{action_dice}]]}}">Action dice:</button><input type="text" name="attr_action_dice" value="1d20"></div>
+          <div class="sheet-crow"><span class="sheet-clbl">Attack:</span><input type="number" name="attr_attack" value="0"></div>
+          <div class="sheet-crow"><button type="roll" class="sheet-rb sheet-clbl" name="roll_crit" value="&amp;{template:default} {{name=@{character_name} - Critical hit}} {{Crit die=[[@{crit_die}]]}} {{Crit table=@{crit_table} }}">Crit die:</button><input type="text" name="attr_crit_die" value="1d6"></div>
+          <div class="sheet-crow"><span class="sheet-clbl">Crit table:</span><input type="text" name="attr_crit_table" value="I"></div>
+        </div>
+      </div>
+
+      <div class="sheet-abilblock">
+        <div class="sheet-abils">
+        <div class="sheet-arow">
+          <button type="roll" class="sheet-rb sheet-abtn" name="roll_strength_check" value="&amp;{template:default} {{name=@{character_name} - Strength check}} {{Check=[[1d20+@{strength_mod}]]}}">Strength</button>
+          <input type="number" class="sheet-score" name="attr_strength" value="10" min="0">
+          <div class="sheet-modwrap"><span class="sheet-modlbl">Modifier</span><input type="number" class="sheet-mod" name="attr_strength_mod" value="0" readonly tabindex="-1"></div>
+        </div>
+        <div class="sheet-arow">
+          <button type="roll" class="sheet-rb sheet-abtn" name="roll_agility_check" value="&amp;{template:default} {{name=@{character_name} - Agility check}} {{Check=[[1d20+@{agility_mod}]]}}">Agility</button>
+          <input type="number" class="sheet-score" name="attr_agility" value="10" min="0">
+          <div class="sheet-modwrap"><span class="sheet-modlbl">Modifier</span><input type="number" class="sheet-mod" name="attr_agility_mod" value="0" readonly tabindex="-1"></div>
+        </div>
+        <div class="sheet-arow">
+          <button type="roll" class="sheet-rb sheet-abtn" name="roll_stamina_check" value="&amp;{template:default} {{name=@{character_name} - Stamina check}} {{Check=[[1d20+@{stamina_mod}]]}}">Stamina</button>
+          <input type="number" class="sheet-score" name="attr_stamina" value="10" min="0">
+          <div class="sheet-modwrap"><span class="sheet-modlbl">Modifier</span><input type="number" class="sheet-mod" name="attr_stamina_mod" value="0" readonly tabindex="-1"></div>
+        </div>
+        <div class="sheet-arow">
+          <button type="roll" class="sheet-rb sheet-abtn" name="roll_personality_check" value="&amp;{template:default} {{name=@{character_name} - Personality check}} {{Check=[[1d20+@{personality_mod}]]}}">Personality</button>
+          <input type="number" class="sheet-score" name="attr_personality" value="10" min="0">
+          <div class="sheet-modwrap"><span class="sheet-modlbl">Modifier</span><input type="number" class="sheet-mod" name="attr_personality_mod" value="0" readonly tabindex="-1"></div>
+        </div>
+        <div class="sheet-arow">
+          <button type="roll" class="sheet-rb sheet-abtn" name="roll_luck_check" value="&amp;{template:default} {{name=@{character_name} - Luck check}} {{Check=[[1d20+@{luck_mod}]]}}">Luck</button>
+          <input type="number" class="sheet-score" name="attr_luck" value="10" min="0">
+          <div class="sheet-modwrap"><span class="sheet-modlbl">Modifier</span><input type="number" class="sheet-mod" name="attr_luck_mod" value="0" readonly tabindex="-1"></div>
+        </div>
+        <div class="sheet-arow">
+          <button type="roll" class="sheet-rb sheet-abtn" name="roll_intelligence_check" value="&amp;{template:default} {{name=@{character_name} - Intelligence check}} {{Check=[[1d20+@{intelligence_mod}]]}}">Intelligence</button>
+          <input type="number" class="sheet-score" name="attr_intelligence" value="10" min="0">
+          <div class="sheet-modwrap"><span class="sheet-modlbl">Modifier</span><input type="number" class="sheet-mod" name="attr_intelligence_mod" value="0" readonly tabindex="-1"></div>
+        </div>
+        </div>
+
+        <div class="sheet-side">
+          <div class="sheet-atk">
+            <div class="sheet-atkcell">
+              <button type="roll" class="sheet-rb sheet-bar sheet-bar-s" name="roll_melee_attack" value="&amp;{template:default} {{name=@{character_name} - Melee attack}} {{Attack=[[@{action_dice}+@{melee_attack}]]}}">Melee Attack</button>
+              <input type="number" name="attr_melee_attack" value="0">
+            </div>
+            <div class="sheet-atkcell">
+              <button type="roll" class="sheet-rb sheet-bar sheet-bar-s" name="roll_melee_damage" value="&amp;{template:default} {{name=@{character_name} - Melee damage}} {{Damage=[[@{melee_damage}]]}}">Melee Damage</button>
+              <input type="text" name="attr_melee_damage" placeholder="1d8+2">
+            </div>
+            <div class="sheet-atkcell">
+              <button type="roll" class="sheet-rb sheet-bar sheet-bar-s" name="roll_missile_attack" value="&amp;{template:default} {{name=@{character_name} - Missile attack}} {{Attack=[[@{action_dice}+@{missile_attack}]]}}">Missile Attack</button>
+              <input type="number" name="attr_missile_attack" value="0">
+            </div>
+            <div class="sheet-atkcell">
+              <button type="roll" class="sheet-rb sheet-bar sheet-bar-s" name="roll_missile_damage" value="&amp;{template:default} {{name=@{character_name} - Missile damage}} {{Damage=[[@{missile_damage}]]}}">Missile Damage</button>
+              <input type="text" name="attr_missile_damage" placeholder="1d6">
+            </div>
+          </div>
+
+          <div class="sheet-saves">
+        <div class="sheet-save">
+          <input type="number" class="sheet-circle" name="attr_reflex_save" value="0">
+          <button type="roll" class="sheet-rb sheet-sbtn" name="roll_reflex_save" value="&amp;{template:default} {{name=@{character_name} - Reflex save}} {{Save=[[1d20+@{reflex_save}]]}}">Ref<br>Save</button>
+        </div>
+        <div class="sheet-save">
+          <input type="number" class="sheet-circle" name="attr_fortitude_save" value="0">
+          <button type="roll" class="sheet-rb sheet-sbtn" name="roll_fortitude_save" value="&amp;{template:default} {{name=@{character_name} - Fortitude save}} {{Save=[[1d20+@{fortitude_save}]]}}">Fort<br>Save</button>
+        </div>
+        <div class="sheet-save">
+          <input type="number" class="sheet-circle" name="attr_will_save" value="0">
+          <button type="roll" class="sheet-rb sheet-sbtn" name="roll_will_save" value="&amp;{template:default} {{name=@{character_name} - Will save}} {{Save=[[1d20+@{will_save}]]}}">Will<br>Save</button>
+        </div>
+          </div>
+
+          <div class="sheet-lucky">
+            <button type="roll" class="sheet-rb sheet-bar sheet-bar-s" name="roll_lucky_roll" value="&amp;{template:default} {{name=@{character_name} - Lucky roll}} {{Lucky roll=[[@{lucky_roll}]]}}">Lucky Roll</button>
+            <input type="text" name="attr_lucky_roll" value="d3">
+            <button type="roll" class="sheet-rb sheet-luckchk" name="roll_luck_under" value="&amp;{template:default} {{name=@{character_name} - Luck check}} {{Roll=[[1d20cs<@{luck}cf&gt;@{luck}]]}} {{Luck score=@{luck} }} {{Rule=Roll equal to or under Luck to succeed}}">Luck Check (roll under)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-notesbox">
+        <div class="sheet-title2">Notes</div>
+        <textarea class="sheet-notes" name="attr_notes"></textarea>
+      </div>
+
+      <div class="sheet-langbox">
+        <div class="sheet-bar sheet-bar-s sheet-bar-l">Languages</div>
+        <textarea class="sheet-lang" name="attr_languages"></textarea>
+      </div>
+
+    </div>
+
+    <!-- ================= RIGHT: gear, abilities, spells ================= -->
+    <div class="sheet-colR">
+
+      <div class="sheet-gear">
+        <div class="sheet-gcol">
+          <div class="sheet-panel">
+            <div class="sheet-bar">Weapons</div>
+            <textarea class="sheet-ta sheet-ta-weapons" name="attr_weapons"></textarea>
+          </div>
+          <div class="sheet-panel">
+            <div class="sheet-bar">Treasure</div>
+            <textarea class="sheet-ta sheet-ta-treasure" name="attr_treasure"></textarea>
+          </div>
+        </div>
+        <div class="sheet-gcol">
+          <div class="sheet-panel">
+            <div class="sheet-bar">Equipment</div>
+            <textarea class="sheet-ta sheet-ta-equipment" name="attr_equipment"></textarea>
+          </div>
+          <div class="sheet-panel">
+            <div class="sheet-bar">Armor</div>
+            <textarea class="sheet-ta sheet-ta-armor" name="attr_armor"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-panel">
+        <div class="sheet-bar">Special Abilities/Other</div>
+        <textarea class="sheet-ta sheet-ta-special" name="attr_special_abilities"></textarea>
+      </div>
+
+      <div class="sheet-panel">
+        <div class="sheet-bar">Spells/Powers/Other</div>
+        <textarea class="sheet-ta sheet-ta-spells" name="attr_spells"></textarea>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script type="text/worker">
+  // DCC ability modifier table: 3 = -3, 4-5 = -2, 6-8 = -1, 9-12 = 0, 13-15 = +1, 16-17 = +2, 18 = +3
+  var ABILITIES = ["strength", "agility", "stamina", "personality", "luck", "intelligence"];
+
+  function dccMod(score) {
+    var s = parseInt(score, 10);
+    if (isNaN(s)) { return 0; }
+    if (s <= 3) { return -3; }
+    if (s <= 5) { return -2; }
+    if (s <= 8) { return -1; }
+    if (s <= 12) { return 0; }
+    if (s <= 15) { return 1; }
+    if (s <= 17) { return 2; }
+    return 3;
+  }
+
+  function num(v) {
+    var n = parseInt(v, 10);
+    return isNaN(n) ? 0 : n;
+  }
+
+  ABILITIES.forEach(function (ab) {
+    on("change:" + ab, function () {
+      getAttrs([ab], function (v) {
+        var out = {};
+        out[ab + "_mod"] = dccMod(v[ab]);
+        setAttrs(out);
+      });
+    });
+  });
+
+  // Melee attack = attack bonus + Strength mod; Missile attack = attack bonus + Agility mod.
+  // You can still type over these boxes; they refresh when the attack bonus or Str/Agi modifier changes.
+  on("change:attack change:strength_mod change:agility_mod", function () {
+    getAttrs(["attack", "strength_mod", "agility_mod"], function (v) {
+      setAttrs({
+        melee_attack: num(v.attack) + num(v.strength_mod),
+        missile_attack: num(v.attack) + num(v.agility_mod)
+      });
+    });
+  });
+
+  // Make sure every modifier matches its score whenever the sheet is opened.
+  on("sheet:opened", function () {
+    getAttrs(ABILITIES, function (v) {
+      var out = {};
+      ABILITIES.forEach(function (ab) { out[ab + "_mod"] = dccMod(v[ab]); });
+      setAttrs(out);
+    });
+  });
+</script>
